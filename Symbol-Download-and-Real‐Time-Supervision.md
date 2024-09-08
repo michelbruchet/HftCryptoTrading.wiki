@@ -52,7 +52,7 @@ To support the functionality of this saga, the following database architecture i
 
 ### Tables
 
-1. **Symbols**
+. **Symbols**
    - `Id`: Primary Key
    - `Symbol`: Symbol identifier (e.g., BTCUSDT)
    - `LastPrice`: Latest price of the symbol
@@ -60,3 +60,44 @@ To support the functionality of this saga, the following database architecture i
    - `BestBidPrice`: Best bid price
    - `BestAskPrice`: Best ask price
    - `BestBidQuantity`: Best bid quantity
+   - `BestAskQuantity`: Best ask quantity
+   - `CreatedAt`: Timestamp of the symbol entry
+
+2. **Klines**
+   - `Id`: Primary Key
+   - `SymbolId`: Foreign Key to Symbols table
+   - `OpenPrice`: Opening price
+   - `ClosePrice`: Closing price
+   - `HighPrice`: Highest price in the interval
+   - `LowPrice`: Lowest price in the interval
+   - `Volume`: Volume during the interval
+   - `Timestamp`: Timestamp of the kline
+
+3. **VolumeAnomalies**
+   - `Id`: Primary Key
+   - `SymbolId`: Foreign Key to Symbols table
+   - `AnomalyType`: Type of volume anomaly detected
+   - `DetectedAt`: Timestamp of detection
+
+4. **PriceAnomalies**
+   - `Id`: Primary Key
+   - `SymbolId`: Foreign Key to Symbols table
+   - `AnomalyType`: Type of price anomaly detected
+   - `DetectedAt`: Timestamp of detection
+
+5. **SpreadAnomalies**
+   - `Id`: Primary Key
+   - `SymbolId`: Foreign Key to Symbols table
+   - `AnomalyType`: Type of spread anomaly detected
+   - `DetectedAt`: Timestamp of detection
+
+6. **PriceChanges**
+   - `Id`: Primary Key
+   - `SymbolId`: Foreign Key to Symbols table
+   - `OldPrice`: Price before the change
+   - `NewPrice`: Price after the change
+   - `ChangedAt`: Timestamp of the change
+
+## Conclusion
+
+The "Symbol Download and Real-Time Supervision" saga provides a structured approach to monitor trading symbols from Binance. By downloading data, analyzing anomalies, and publishing relevant events, this saga enhances the decision-making process in trading activities. The proposed database architecture supports the storage and retrieval of necessary data for efficient processing.
