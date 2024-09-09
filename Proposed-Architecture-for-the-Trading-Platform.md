@@ -31,16 +31,14 @@ This architecture leverages modern technologies to build a scalable, cross-platf
 
 ```mermaid
 graph TD;
-    A[Trading Platform] --> B[Web API (.NET 8) (ASP.NET Core)];
-    A --> C[Mobile App (.NET Multi-platform UI)];
-    A --> D[Real-Time Layer];
-    D --> E[SignalR Hub];
-    A --> F[Saga Worker Service (Console App)];
-    F --> G[Event-Driven Actions (Console App Workers)];
-    A --> H[SQL Express DB];
-    H --> I[Data Persistence];
-
----
+    A[Trading Platform] --> B[Web API (.NET 8)]
+    A --> C[Mobile App (.NET Multi-platform UI)]
+    A --> D[Real-Time Layer]
+    D --> E[SignalR Hub]
+    A --> F[Saga Worker Service (Console App)]
+    F --> G[Actions (Console App Workers)]
+    A --> H[SQL Express DB]
+    H --> I[Data Persistence]
 
 ## 3. **Architecture Components**
 
