@@ -28,17 +28,111 @@ This architecture leverages modern technologies to build a scalable, cross-platf
 ---
 
 ## 2. **High-Level Architecture**
-
-```mermaid
-graph TD;
-    A[Trading Platform] --> B[Web API (.NET 8)]
-    A --> C[Mobile App (.NET Multi-platform UI)]
-    A --> D[Real-Time Layer]
-    D --> E[SignalR Hub]
-    A --> F[Saga Worker Service (Console App)]
-    F --> G[Actions (Console App Workers)]
-    A --> H[SQL Express DB]
-    H --> I[Data Persistence]
+```geojson
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Trading Platform",
+        "description": "Main trading platform component."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [0, 0]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Web API (.NET 8)",
+        "description": "API layer for the trading platform."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [1, 0]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Mobile App (.NET Multi-platform UI)",
+        "description": "Mobile application for users."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [1, 1]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Real-Time Layer",
+        "description": "Real-time data processing layer."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [0.5, 1]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "SignalR Hub",
+        "description": "SignalR hub for real-time communication."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [0.5, 0.5]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Saga Worker Service (Console App)",
+        "description": "Handles saga processing."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [2, 0]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Actions (Console App Workers)",
+        "description": "Handles actions in the saga."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [2, 1]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "SQL Express DB",
+        "description": "Database for data persistence."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [3, 0.5]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Data Persistence",
+        "description": "Handles data storage and retrieval."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [3, 1]
+      }
+    }
+  ]
+}
 ```
 
 ## 3. **Architecture Components**
