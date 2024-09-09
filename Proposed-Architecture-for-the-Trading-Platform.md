@@ -29,15 +29,14 @@ This architecture leverages modern technologies to build a scalable, cross-platf
 
 ```mermaid
 graph TD;
-    A(Trading Platform)-->B(Web API);
-    A-->C(Mobile BFC);
-    C-->D(Mobile Client);
-    B-->E(Real time);
-    E-->M(MAUI)
-    A-->F(saga);
-    B-->G(Actors);
-    B-->H(Data Persistance);
-    H-->I(SQL Express)
+    A(Trading Platform) --> B(Web API (.NET 8));
+    A --> C(Mobile App (.NET Multi-platform UI));
+    A --> D(Real-Time Layer);
+    D --> E(SignalR Hub);
+    A --> F(Saga Worker Service);
+    F --> G(Actions);
+    A --> H(SQL Express DB);
+    H --> I(Data Persistence);
 ```
 
 ## 3. **Architecture Components**
