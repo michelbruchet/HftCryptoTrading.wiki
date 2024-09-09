@@ -39,6 +39,7 @@ graph TD;
     F --> G[Actions (Console App Workers)]
     A --> H[SQL Express DB]
     H --> I[Data Persistence]
+```
 
 ## 3. **Architecture Components**
 
