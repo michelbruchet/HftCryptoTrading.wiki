@@ -29,7 +29,16 @@ This architecture leverages modern technologies to build a scalable, cross-platf
 
 ## 2. **High-Level Architecture**
 
-+----------------------------------------------------------+ | Trading Platform | | | | +-----------------------+ +---------------------+ | | | Web API (.NET 8) | | Mobile App (.NET | | | | (ASP.NET Core) | | Multi-platform UI) | | | +-----------------------+ +---------------------+ | | | | | | +-----------------------+ +---------------------+ | | | Real-Time Layer |<--->| SignalR Hub | | | +-----------------------+ +---------------------+ | | | | | | +-----------------------+ +---------------------+ | | | Saga Worker Service | | Event-Driven | | | | (Console App) | | Actions (Console | | | +-----------------------+ | App Workers) | | | | | | | +-----------------------+ +---------------------+ | | | SQL Express DB | | Data Persistence | | | +-----------------------+ +---------------------+ | | | +----------------------------------------------------------+
+```mermaid
+graph TD;
+    A[Trading Platform] --> B[Web API (.NET 8) (ASP.NET Core)];
+    A --> C[Mobile App (.NET Multi-platform UI)];
+    A --> D[Real-Time Layer];
+    D --> E[SignalR Hub];
+    A --> F[Saga Worker Service (Console App)];
+    F --> G[Event-Driven Actions (Console App Workers)];
+    A --> H[SQL Express DB];
+    H --> I[Data Persistence];
 
 ---
 
