@@ -29,8 +29,8 @@ This architecture leverages modern technologies to build a scalable, cross-platf
 
 ```mermaid
 graph TD;
-    A(Trading Platform) --> B(Web API (.NET 8));
-    A --> C(Mobile App (.NET Multi-platform UI));
+    A(Trading Platform) --> B(Web API .NET 8);
+    A --> C(Mobile App .NET Multi-platform UI);
     A --> D(Real-Time Layer);
     D --> E(SignalR Hub);
     A --> F(Saga Worker Service);
